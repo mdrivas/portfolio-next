@@ -26,11 +26,18 @@ const LANGUAGES = [
   { flag: "🇨🇳", name: "Mandarin", note: "Conversational" },
 ];
 
+// Current numbers (update as they grow). Last updated Dec 2026.
+const STATS = [
+  { value: "28K+", label: "YouTube subscribers" },
+  { value: "18K+", label: "Instagram followers" },
+  { value: "8M+", label: "views across platforms" },
+];
+
 const FEATURED_VIDEOS = [
   {
     id: "GSb82LcT0ek",
     title: "How I Learned 6 Languages by 21",
-    views: "485K",
+    views: "640K+",
     niche: "Language Learning",
     description:
       "Personal methodology breakdown. The video that sparked the channel and remains my top subscriber driver.",
@@ -40,7 +47,7 @@ const FEATURED_VIDEOS = [
   {
     id: "D5WQIUe9AOE",
     title: "If I Don't Know Your Language, You Win $$",
-    views: "307K",
+    views: "415K+",
     niche: "Language Learning",
     description:
       "Interactive challenge format that went viral. Live language demonstration that engaged a broad audience.",
@@ -50,7 +57,7 @@ const FEATURED_VIDEOS = [
   {
     id: "HhMceG7jMkM",
     title: "I Learned Cantonese for 674 Days, My First Day in Hong Kong",
-    views: "106K",
+    views: "138K+",
     niche: "Travel & Culture",
     description:
       "Travel and language documentary. Real-world language application in destination content. A natural fit for travel and language brands.",
@@ -60,17 +67,17 @@ const FEATURED_VIDEOS = [
   {
     id: "0kth84hHAv4",
     title: "I Secretly Learned my Grandma's Language",
-    views: "92K",
+    views: "368K+",
     niche: "Heritage Storytelling",
     description:
-      "Heritage storytelling that connected emotionally with a global audience. 92K views in under three weeks of upload.",
-    tag: "Recent Hit",
+      "Heritage storytelling that connected emotionally with a global audience. One of my top videos of all time.",
+    tag: "Story",
     driveLink: "#",
   },
   {
     id: "vMf88msvi6o",
     title: "I Ordered in Spanish at a Mexican Market…",
-    views: "67K",
+    views: "68K",
     niche: "Travel & Culture",
     description:
       "Real-world Spanish use in an authentic cultural setting. Brand-friendly for travel, food, and language learning campaigns.",
@@ -95,7 +102,7 @@ const SERVICES = [
   {
     title: "UGC Instagram Reels",
     description:
-      "Vertical, native, scroll-stopping. The same hooks driving my reels past 500K views, optimized for your brand.",
+      "Vertical, native, scroll-stopping. The same hooks that took my reels past 1M views, optimized for your brand.",
     accent: "border-l-purple-400",
   },
   {
@@ -263,7 +270,7 @@ export default function CreatorPage() {
             transition={{ duration: 0.9, delay: 0.2 }}
             className="order-1 md:order-2 flex flex-col gap-5 md:gap-6"
           >
-            {/* Hero card — 485K */}
+            {/* Hero card — top video */}
             <motion.a
               href={`https://youtu.be/${FEATURED_VIDEOS[0].id}`}
               target="_blank"
@@ -282,7 +289,7 @@ export default function CreatorPage() {
                 />
                 <div className="absolute top-4 left-4 flex items-center gap-2">
                   <span className="rounded-full bg-rose-600 px-3.5 py-1.5 text-white text-sm font-bold tracking-wide shadow-lg shadow-rose-900/30">
-                    485K views
+                    640K+ views
                   </span>
                   <span className="rounded-full bg-white/95 backdrop-blur px-3 py-1.5 text-stone-900 text-xs font-bold tracking-[0.15em] uppercase shadow-lg shadow-stone-900/10">
                     Top
@@ -294,7 +301,7 @@ export default function CreatorPage() {
                   The methodology video that sparked the channel.
                 </p>
                 <p className="text-stone-400 text-xs font-medium tracking-wide whitespace-nowrap">
-                  485K · YouTube
+                  640K+ · YouTube
                 </p>
               </div>
             </motion.a>
@@ -318,7 +325,7 @@ export default function CreatorPage() {
                     className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                   <span className="absolute top-3 left-3 rounded-full bg-stone-900/90 backdrop-blur px-3 py-1 text-white text-sm font-bold tracking-wide shadow-lg">
-                    307K
+                    415K+
                   </span>
                 </div>
                 <div className="mt-2.5 px-1">
@@ -351,7 +358,7 @@ export default function CreatorPage() {
                     className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                   <span className="absolute top-3 left-3 rounded-full bg-stone-900/90 backdrop-blur px-3 py-1 text-white text-sm font-bold tracking-wide shadow-lg">
-                    106K
+                    138K+
                   </span>
                 </div>
                 <div className="mt-2.5 px-1">
@@ -431,21 +438,31 @@ export default function CreatorPage() {
                 I&apos;ve documented my journey through learning six languages,
                 ordering in Cantonese in Hong Kong, learning my
                 grandmother&apos;s Greek, surprising strangers in their native
-                tongue. I&apos;ve created over{" "}
+                tongue. Across YouTube, Instagram and TikTok that&apos;s{" "}
                 <span className="font-semibold text-stone-900">
-                  65 videos, 20K+ cumulative subscribers, and 8M+ lifetime views
+                  45K+ followers and 8M+ views
                 </span>
                 .
               </p>
-              <div className="flex items-start gap-4 rounded-2xl border border-stone-200 bg-white/70 p-5">
+              <div className="grid grid-cols-3 gap-3">
+                {STATS.map((st) => (
+                  <div key={st.label} className="rounded-2xl border border-stone-200 bg-white/70 px-4 py-3">
+                    <div className={`${playfair.className} text-2xl md:text-3xl text-stone-900`} style={{ fontWeight: 700 }}>
+                      {st.value}
+                    </div>
+                    <div className="text-xs md:text-sm text-stone-500 leading-snug mt-0.5">{st.label}</div>
+                  </div>
+                ))}
+              </div>
+              <p className="flex items-center gap-2.5 text-base text-stone-600">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/creator/speakeasy-logo.png"
                   alt="Speakeasy"
-                  className="w-12 h-12 md:w-14 md:h-14 rounded-xl shrink-0"
+                  className="w-6 h-6 rounded-md shrink-0"
                 />
-                <p className="text-base md:text-lg leading-relaxed text-stone-700">
-                  Outside the channel, I&apos;ve been building{" "}
+                <span>
+                  I also build{" "}
                   <a
                     href="https://learnspeakeasy.com"
                     target="_blank"
@@ -454,15 +471,9 @@ export default function CreatorPage() {
                   >
                     Speakeasy
                   </a>
-                  , a language learning app now grown to{" "}
-                  <span className="font-semibold text-stone-900">
-                    13K+ users
-                  </span>
-                  . Time on the brand side has shaped how I think about UGC:
-                  what hooks actually convert, what makes someone install, what
-                  makes a CTA feel honest instead of forced.
-                </p>
-              </div>
+                  , a language learning app with 20K users.
+                </span>
+              </p>
               <p>
                 I work with brands to create authentic, multilingual UGC built
                 to perform on their channels. Whether you&apos;re reaching a
